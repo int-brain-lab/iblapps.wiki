@@ -22,10 +22,10 @@ The first figure contains three panels which display electrophysiology data in t
  
  Different types of data can be viewed in each of the panels and the available options can be seen by clicking on the **Image Plots**, 
  **Line Plots** and **Probe Plots** menu bar. The display in each panel can be changed by clicking through the options in each menu bar or 
- by using the shortcut Alt+ 1, Alt + 2, Alt + 3, for the image, line and probe plots respectively.
+ by using the shortcuts **Alt+ 1**, **Alt + 2**, **Alt + 3**, for the image, line and probe plots respectively.
  
  The order of the panels can also be rearranged by changing the view (under the **Display Options** menu bar) or by
- pressing, Shift + 1, Shift + 2 or Shift + 3.
+ pressing, **Shift + 1**, **Shift + 2** or **Shift + 3**.
  
  #### Figure 2 - Histology  Figure
  The second figure displays the brain regions through which the traced probe track passes (the trajectory). It is split into 
@@ -34,11 +34,9 @@ The first figure contains three panels which display electrophysiology data in t
  * Scale factor applied to brain regions - represented as heatmap
  * Original (unscaled) brain regions - for reference
 
-The black dotted lines on the left and right panels indicated the location along the trajectory of the first and last
-electrode. The labels overlaid on the brain regions can be toggled on and off using Shift + L
+The black dotted lines on the left and right panels indicate the location along the trajectory of the most ventral and dorsal electrode. The labels overlaid on the brain regions can be toggled on and off using **Shift + L**.
 
-The actual scale factor value is displayed in the title of the colorbar (top of figure) when hovering over a region on
-the scale factor plot.
+The actual scale factor value is displayed in the title of the colourbar (top of figure) when hovering over a region on the scale factor plot.
  
  #### Figure 3 - Slice Figure
 The third figure displays a tilted slice through the brain. The tilt of the slice displayed is determined by the line
@@ -61,9 +59,7 @@ are relative to the location of the most ventral electrode. Three lines are disp
 * Fit line (blue solid line) - piecewise fit along depth of trajectory
 * Linear fit line (red dotted line) - linear fit along depth of trajectory (only present when two or more reference lines
 are implemented) 
-### Figure 2
-### Figure 3
-### Figure 4
+
 
 ## Alignment
 ### Reference Lines
