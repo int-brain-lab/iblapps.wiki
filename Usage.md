@@ -11,10 +11,7 @@ Once the GUI has launched you will see a button in top right hand corner with th
 ## Overview of Layout
 The GUI comprises four main figure areas.
 
-### Figure 1### Layout
-The GUI comprises four main figure areas. 
-
-![ephys_gui](https://github.com/int-brain-lab/iblapps/tree/master/atlaselectrophysiology/ephys_atlas_image.png)
+(![ephys_gui](https://github.com/int-brain-lab/iblapps/tree/master/atlaselectrophysiology/ephys_atlas_image.png))
 
 #### Figure 1 - Ephys Figure
 The first figure contains three panels which display electrophysiology data in the form of:
