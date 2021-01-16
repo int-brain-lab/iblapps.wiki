@@ -11,32 +11,24 @@ from pathlib import Path
 from atlaselectrophysiology.extract_files import extract_data
 
 # Path to KS2 output
-ks_path = Path('C:/Users/Mayo/Downloads/FlatIron/SWC_023/KS2')
+ks_path = Path(r'C:/Users/Mayo/Downloads/FlatIron/SWC_023/KS2')
 
 # Path to raw ephys data
-ephys_path = Path('C:/Users/Mayo/Downloads/FlatIron/SWC_023/raw_ephys_data')
+ephys_path = Path(r'C:/Users/Mayo/Downloads/FlatIron/SWC_023/raw_ephys_data')
 
 # Save path
-out_path = Path('C:/Users/Mayo/Downloads/FlatIron/SWC_023/alf')
+out_path = Path(r'C:/Users/Mayo/Downloads/FlatIron/SWC_023/alf')
 
 extract_data(ks_path, ephys_path, out_path)
 ```
 
 Depending on the parameter settings used in Kilosort we have found that the `channels.localCoordinates.npy` file output by this code 
 
-## Preparing Histology data
-### Probe tracing with Lasagna
-This code can be used 
-Note has been developed and only thoroughly tested on Neuropixel 2 geometry probes.
-
- See section for overview of different data sets
-
-## Channel.localCoordinates
-
 ## Preparing histology data
+### Coordinate systems
 Coordinates in the ephys alignment GUI are given with respect to bregma with x == ML, y ==  AP and z == DV. Bregma is defined to be located at a distance of ML =  5739 um, AP = 5400 um and DV = 332 um from the front, top, left corner of the Allen CCF data volume.
 
-The following code snippets can be used to transform between Bregma coordinate space (origin bregma) and CCF coordinate space (origin front, top, left corner of Allen CCF)
+If you have traced probe tracks that are in the Allen CCF coordinate framework, the following code snippets can be used to transform between Bregma coordinate space (origin bregma) and CCF coordinate space (origin front, top, left corner of Allen CCF)
 
 ```
 import ibllib.atlas as atlas
@@ -59,21 +51,28 @@ bregma_xyz = brain_atlas.ccf2xyz(ccf_xyz)
 bregma_xyz = np.array([[2000, 4000, 0], [4000, -1000, -4000]])
 ccf_xyz = brain_atlas.xyz2ccf(bregma_xyz)
 ```
-# Within IBL we use lasagna for tracing our tracks
-- Important that do not apply any rotations, flips, mirrors when tracing electrodes
-- Final xyz_picks are in the registered space
- - do tracing in histology image that has been registered to Allen reference atlas (this is what IBL does so code defo works for this 👍 
- - do tracing in original image and apply transform using elastix
-Once you have the pts output from lasagna you can generate the xyz_picks.json file in correct bregma reference space using the following code snippet
+### Probe tracing using Lasagna
+Within the IBL we use [lasagna](https://github.com/SainsburyWellcomeCentre/lasagna) for probe tracing. For instructions of how to use lasagna to trace probes please see this [section](https://github.com/SainsburyWellcomeCentre/lasagna/wiki/Use-case:-tracing-electrode-tracks)
+
+A few important points for tracing
+- When tracing in lasagna do not apply any rotations, flips or mirrors
+- Within the IBL we always trace within the histology image registered to the Allen atlas. If you trace in the original space make sure you apply the transform to the user chosen points from lasagna.
+- Save the **__pts** line rather than the **__fit** line
+
+Given the output of the user traced tracks xxx_pts.csv from lasagna. The following code snippet can be used to create the _xyz_pick.json_ file needed for the GUI
 
 ```
 from ibllib.pipes.histology import load_track_csv
 from pathlib import Path
 import json
-file_track = r'Path to lasanga csv file'
+
+# Path to tracing track from lasagna
+file_track = r'C:/Users/Mayo/Downloads/FlatIron/SWC_023/lasagna/SWC_023_tracing_pts.csv' 
 xyz = load_track_csv(file_track) * 1e6
 xyz_picks = {'xyz_picks': xyz.tolist()}
-output_path = Path(r'folder to save to')
+
+# Path to save the data (same folder as where you have all the data)
+output_path = Path(r'C:/Users/Mayo/Downloads/FlatIron/SWC_023/alf')
 with open(Path(output_path, 'xyz_picks.json'), "w") as f:
     json.dump(xyz_picks, f, indent=2)
 ```
