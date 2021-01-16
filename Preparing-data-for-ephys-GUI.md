@@ -34,7 +34,31 @@ Note has been developed and only thoroughly tested on Neuropixel 2 geometry prob
 ## Channel.localCoordinates
 
 ## Preparing histology data
+Coordinates in the ephys alignment GUI are given with respect to bregma with x == ML, y ==  AP and z == DV. Bregma is defined to be located at a distance of ML =  5739 um, AP = 5400 um and DV = 332 um from the front, top, left corner of the Allen CCF data volume.
 
+The following code snippets can be used to transform between Bregma coordinate space (origin bregma) and CCF coordinate space (origin front, top, left corner of Allen CCF)
+
+```
+import ibllib.atlas as atlas
+import numpy as np
+
+# resolution of Allen CCF atlas
+res = 25
+brain_atlas = atlas.AllenAtlas(res)
+
+###################################################
+# Transform coords from CCF origin to Bregma origin
+# N.B. x == ML, y == AP, z == DV
+# example coordinates in um with CCF origin 
+ccf_xyz = np.array([[3000, 4000, 3000], [6000, 6000, 500] ], dtype=np.float)
+bregma_xyz = brain_atlas.ccf2xyz(ccf_xyz)
+                                  
+###################################################                                  
+# Transform coords from Bregma origin to CCF origin
+# example coordinates in um with Bregma origin
+bregma_xyz = np.array([[2000, 4000, 0], [4000, -1000, -4000]])
+ccf_xyz = brain_atlas.xyz2ccf(bregma_xyz)
+```
 # Within IBL we use lasagna for tracing our tracks
 - Important that do not apply any rotations, flips, mirrors when tracing electrodes
 - Final xyz_picks are in the registered space
