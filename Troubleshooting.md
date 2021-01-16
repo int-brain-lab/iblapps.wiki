@@ -1,7 +1,8 @@
 ## IBL problems
-# No data in gui
+### No data in gui
 
-# Histology image
+### Histology image
 
 ## External problems
-## Inverted ap axis
+### Inverted ap axis
+### Incorrect channels
