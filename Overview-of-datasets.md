@@ -1,4 +1,4 @@
-Below is an overview of the input and output datasets used by the ephys alignment GUI. For information about how to prepare your data in this format please see the [Preparing your data section]()
+Below is an overview of the input and output datasets used by the ephys alignment GUI. For information about how to prepare your data in this format please see the [Preparing data for ephys GUI section](https://github.com/int-brain-lab/iblapps/wiki/Preparing-data-for-ephys-GUI)
 
 ## Input Ephys Data
 ***
