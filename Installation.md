@@ -16,7 +16,7 @@ conda activate iblenv
 python int-brain-lab\iblapps\atlaselectrophysiology\ephys_atlas_gui.py # or whatever the path to the ephys_atlas_gui.py file on your computer
 ```
 
-Please refer to the [Usage] instructions for how to load data and start using the GUI
+A window containing blank plots should appear. Please refer to the [Usage] instructions for how to load data and start using the GUI.
 
 ## External users installation instructions
 
@@ -69,4 +69,4 @@ python int-brain-lab\iblapps\atlaselectrophysiology\ephys_atlas_gui.py -o True #
 
 The `-o True` argument is important to indicate that you are using the alignment GUI in non IBL mode
 
-Please refer to the [Usage] instructions for how to load data and start using the GUI
+A window containing blank plots should appear. Please refer to the [Usage] instructions for how to load data and start using the GUI.
