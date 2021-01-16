@@ -13,7 +13,7 @@ The GUI comprises four main figure areas.
 
 ![ephys_gui](https://github.com/int-brain-lab/iblapps/tree/master/atlaselectrophysiology/ephys_atlas_image.png)
 
-#### Figure 1 - Ephys Figure
+### Figure 1 - Ephys Figure
 The first figure contains three panels which display electrophysiology data in the form of:
 
 * Image Plots (2D representation of data in image or scatter plots)
@@ -27,7 +27,7 @@ The first figure contains three panels which display electrophysiology data in t
  The order of the panels can also be rearranged by changing the view (under the **Display Options** menu bar) or by
  pressing, **Shift + 1**, **Shift + 2** or **Shift + 3**.
  
- #### Figure 2 - Histology  Figure
+### Figure 2 - Histology  Figure
  The second figure displays the brain regions through which the traced probe track passes (the trajectory). It is split into 
  three panels, which display, from left to right,
  * Scaled brain regions
@@ -38,7 +38,7 @@ The black dotted lines on the left and right panels indicate the location along 
 
 The actual scale factor value is displayed in the title of the colourbar (top of figure) when hovering over a region on the central scale factor plot.
  
- #### Figure 3 - Slice Figure
+### Figure 3 - Slice Figure
 The third figure displays a slice through the brain where the traced probe track passes. Each layer of the slice is obtained from the coordinate of the trajectory at that depth and thus if the trajectory is not smooth, the image can appear to jump in some regions.
 
 Overlaid on the slice is a black line linking the traced points (the trajectory), extended to the top and bottom of the brain, and the location of the electrodes on the probe along this trajectory (red points). When reference lines are added to the Ephys and Histology figures, they are displayed as black dotted lines perpendicular to the local trajectory. 
@@ -55,7 +55,7 @@ The red and and green channel histology images are optional inputs. If these fil
 
 For IBL users unable to see the green and red histology image for a subject, please refer to this [troubleshooting section]
 
-#### Figure 4 - Fit Figure
+### Figure 4 - Fit Figure
 The fourth figure provides a 2D representation of the scaling applied along the depth of the trajectory. Coordinates
 are relative to the location of the most ventral electrode. Three lines are displayed in this figure
 * Reference line (black dotted line) - reference for when no fit/scaling is applied
@@ -100,7 +100,7 @@ Once the upload button has been clicked a pop up will appear asking you to rate 
 ### External users
 The location of your electrodes will be saved into a json file called _channel_locations.json_ in the folder where all the input data is stored. The location of your reference lines used for the alignments will also be saved into a file called _prev_alignments.json_ so that previous alignments can be recovered at any point.
 
-### Additional Features
+## Additional Features
 #### Session Notes (for IBL users only)
 If any notes associated with a session have been uploaded to Alyx, these can be displayed as a popup by clicking on
 **Session Information** on the menu bar and selecting **Session Notes**
