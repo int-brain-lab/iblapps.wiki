@@ -1,9 +1,11 @@
 In order to use the alignment GUI specific datasets with given names and dimensions must be provided. An overview of expected input can be seen in the dataset types section
 
-Here we provide some information and example code snippets that we hope can help convert your data into the correct format for the GUI. A word of warning, the ibllib code base and the alignment gui have been developed and extensively tested with the Neuropixel 2 probe. While we have attempted to design the code to be generalisable to different probe types and channel layouts, there may. If you find you are having problems, please post an issue and we will do our best to 
+Here we provide some information and example code snippets that we hope can help convert your data into the correct format for the GUI. 
+
+A word of caution. The alignment GUI and ibllib-repo codebase that it relies on heavily, have been developed and extensively tested with data collected using the Neuropixel 2 probe. While we have attempted to design the code to be generalisable to different probe types and channel layouts, we cannot guarantee that things will transform smoothly. If you find you are having problems, please post an issue and we will do our best to address the problems!
 
 ## Preparing Ephys data
-The following code snippet can be used to convert ephys data acquired using spikeglx and spikesorted using kilosort into the correct format for the GUI
+The following code snippet can be used to convert ephys data acquired using spikeglx and spikesorted using Kilosort into the correct format for the GUI
 ```
 from pathlib import Path
 from atlaselectrophysiology.extract_files import extract_data
@@ -20,9 +22,10 @@ out_path = Path('C:/Users/Mayo/Downloads/FlatIron/SWC_023/alf')
 extract_data(ks_path, ephys_path, out_path)
 ```
 
+Depending on the parameter settings used in Kilosort we have found that the `channels.localCoordinates.npy` file output by this code 
 
-
-## Preparing ephys data
+## Preparing Histology data
+### Probe tracing with Lasagna
 This code can be used 
 Note has been developed and only thoroughly tested on Neuropixel 2 geometry probes.
 
